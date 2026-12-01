@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o7wckJw83TQIZ5bMk2DdsQxyo+5hvvdHLz0GLVyARJc=' 'sha256-DRISkKxFnm0ZZoyYh4c/pbrsZVt1in4ndLbb0wijobM=' 'sha256-kpz8xEj1jQfLU6lWnLy91QYyo/PBJS7QmYYrKG7P1Ww='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o7wckJw83TQIZ5bMk2DdsQxyo+5hvvdHLz0GLVyARJc=' 'sha256-U5uHKhKoQ3DIKWZX7PZlCMEu1WVJItNtYn1PA7IkFPM=' 'sha256-/UAbe2mIHpZMwgY7iOZmnNKTvUilc33VDNMQ8ctKw0o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>Raider-Atlas 3D</title>
@@ -1370,12 +1370,12 @@ li.qd .row .t1{color:var(--muted)}
 'use strict';
 /* @datei wissen/stand.js */
 
-const DATA_STAND = '22.11.2026';
+const DATA_STAND = '01.12.2026';
 
 const WISSEN_TIEF = {
   materialien:'06.11.2026', orte:'06.11.2026', schluessel:'06.11.2026', karten:'06.11.2026',
   fregatte:'06.11.2026', emperor:'06.11.2026', kartenbedingungen:'22.11.2026', deutsch:'06.11.2026',
-  arc:'07.11.2026', quests:'07.11.2026', projekte:'07.11.2026',
+  arc:'07.11.2026', quests:'07.11.2026', projekte:'01.12.2026',
   
   werkstatt:'11.11.2026', rezepte:'11.11.2026', bauplaene:'11.11.2026', werte:'18.08.2026',
   
@@ -1549,6 +1549,9 @@ const SRCS = {
   Tat:['q50'],
   Tmf:['q7'],
   Tco:['q51'],
+  // Nachtrag 01.12.2026: Trials Woche 9, Flickering Flames Teil 1
+  T9a:['q31'], T9m:['q7'], T9e:['q57'], T9h:['q58'], T9r:['q59'], T9p:['q60'],
+  Fsc:['q61'], Fof:['q62'],
 };
 
 /* @datei wissen/items.js */
@@ -2436,6 +2439,13 @@ The First Nomads|?||Qgo`;
 /* @datei wissen/projekte.js */
 
 const PROJECTS = [
+  { id:'flammen26', n:'Flickering Flames (Teil 1)', st:'saison', von:'24.11.2026', wer:'Celeste', src:'Ptm,Fsc,Fof',
+    txt:'Celeste bereitet ein Fest für die vier Contrade von Speranza vor. Teil 1 hat drei Stufen und gibt Waffen und Mods. Teil 2 mit Kosmetik soll laut Quellen am 08.12.2026 öffnen, das Ende am 27. oder 28.12.2026; beides ist nicht offiziell bestätigt.',
+    stufen:[
+      { n:'Banquet Basics', need:'Durable Cloth*10;Battery*10;Pop Trigger*5;Candleberries*5', rew:'Il Toro IV (Verdigris), Shotgun Choke II, Grappling Hook, Harmonica', src:'Ptm,Fsc,Fof' },
+      { n:'Lights and Tableware', need:'Advanced Electrical Components*5;Silver Teaspoon Set*2;Firefly Burner*5;Candleberries*10', rew:"Anvil IV (Verdigris), Extended Barrel II, Tether Launcher, Mountaineer's Detector", src:'Ptm,Fsc,Fof' },
+      { n:'Clear the Way', task:'3 Raider ausserhalb des eigenen Trupps heilen oder 800 Schaden an Feuer-ARC machen (Vaporizer, Firefly, Fireball). Ob eine Aufgabe reicht, ist unklar: im Spiel nachsehen.', rew:'Canto IV (Verdigris), Compensator III, Angled Grip III, Padded Stock', src:'Ptm,Fsc,Fof' }
+    ] },
   { id:'souls', n:"Soul's Offering", st:'saison', von:'27.10.2026', bis:'16.11.2026', wer:'Celeste', src:'Pgg,Ptm,Par,Pse',
     txt:'Celeste bittet Speranza, gefallene Raider mit Opfergaben zu ehren. Drei Stufen mit Material, die vierte ist ein Auftrag in Buried City.',
     stufen:[
@@ -3807,14 +3817,14 @@ const HAENDLER_REGELN = {
 };
 /* @datei wissen/trials.js */
 
-const TRIALS_WOCHE = { saison:6, woche:6, von:'10.11.2026', bis:'16.11.2026', s:'Twk+Tat' };
+const TRIALS_WOCHE = { saison:6, woche:9, von:'01.12.2026', bis:'07.12.2026', s:'T9a+T9m+T9e+T9r+T9p+T9h' };
 
 const TRIALS_DATA = `
-Damage ARC enemies using the Hullcracker|Schaden an ARC mit dem Hullcracker|alle|Hullcracker|0,8 Punkte je Schadenspunkt, 3000 Punkte bei rund 3750 Schaden|Twk+Tat|Tmf+Tat
-Damage ARC enemies|Schaden an beliebigen ARC|alle||0,7 Punkte je Schadenspunkt, 3000 Punkte bei rund 4300 Schaden|Twk+Tat|Twk+Tat
-Open Containers|Behälter öffnen|alle||3000 Punkte nach rund 40 Behältern|Twk+Tat|Tat
-Search destroyed ARC|Zerstörte ARC durchsuchen|alle||3000 Punkte nach rund 25 Durchsuchungen|Twk+Tat|Tat
-Deal melee damage to ARC enemies|Nahkampf-Schaden an ARC|alle||7,5 Punkte je Schadenspunkt, 3000 Punkte bei rund 400 Schaden|Twk+Tat|Twk+Tat
+Search Lockers|Schliessfächer durchsuchen|alle|||T9a+T9e+T9r|
+Destroy Flying ARC|Fliegende ARC zerstören|alle|||T9a+T9m+T9e+T9r+T9p+T9h|
+Open containers in Almatera Station|Behälter in der Almatera Station öffnen|Pendola Pass|||T9a+T9m+T9e+T9r+T9p+T9h|
+Deal damage using single Bully Fragmenter|Schaden mit einem einzelnen Bully Fragmenter|alle|Bully Fragmenter||T9a+T9m+T9e+T9r+T9p+T9h|
+Deal Damage using Kettle|Schaden mit der Kettle|alle|Kettle||T9a+T9m+T9e+T9r+T9p+T9h|
 `;
 
 const TRIALS_REGELN = {
@@ -4686,7 +4696,7 @@ Object.assign(CHECK.steps, {
 'use strict';
 if (typeof DATA_STAND === 'undefined'){ document.body.innerHTML = '<p style="padding:24px;font:17px/1.4 system-ui;color:#F3E9D2;background:#17110D">Die Wissensdatenbank (wissen.js) konnte nicht geladen werden. Bitte die Seite neu laden.</p>'; return; }
 /* @datei app/kern/version.js */
-const APP_VERSION = '2.7.2';
+const APP_VERSION = '2.7.3';
 const SIEGEL_MIN = 3;   // «Gesichert» erst ab 3 verschiedenen Websites (Firmenregel, Entscheid E-09)
 /* @datei app/logik/speicher-pruefung.js */
 // Prüft gespeicherte Werte (localStorage) beim Start, bevor die App sie liest.
